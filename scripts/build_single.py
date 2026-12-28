@@ -35,6 +35,7 @@ footer{max-width:68rem;margin:0 auto;padding:10px 20px 40px;color:var(--mute);fo
 <script id="d" type="application/json">__DATA__</script>
 <script>
 const D=JSON.parse(document.getElementById('d').textContent),app=document.getElementById('app');
+const REPO='https://github.com/LOTM-project/lotm-project.github.io/blob/main/';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=e=>e.Slug.toLowerCase();let q='',cat='';
 const cats=[...new Set(D.flatMap(e=>e.Commands.map(c=>c.Category)))].sort();
@@ -52,7 +53,7 @@ function detail(e){
   <div class="note"><b>Verification:</b> ${esc(e.Verification.Status)} (${esc(e.Verification.Date)}). ${esc(e.Verification.Basis)}</div>
   <h3>Commands</h3>${e.Commands.map(c=>`<div class="cmd"><code>${esc(c.Command)}</code><p>${esc(c.Description)}</p><p><b>Use case:</b> ${esc(c.Usecase)}</p><p><span class="tag">${esc(c.Category)}</span><span class="tag">${esc(c.MitreID)}</span><span class="tag">${esc(c.Privileges)}</span><span class="tag">${esc(c.OperatingSystem)}</span></p><b>Preconditions</b><ul>${li(c.Preconditions.map(esc))}</ul></div>`).join('')}
   <h3>Artifacts</h3><ul>${li((e.Artifacts||[]).map(a=>`${esc(a.Type)}: <code>${esc(a.Value)}</code> ${esc(a.Note||'')}`))}</ul>
-  <h3>Detection</h3><ul>${li(e.Detection.flatMap(d=>Object.entries(d).map(([k,v])=>`${esc(k)}: ${esc(v)}`)))}</ul>
+  <h3>Detection</h3><ul>${li(e.Detection.flatMap(d=>Object.entries(d).map(([k,v])=>k==='Sigma'?`Sigma: <a href="${REPO}${esc(v)}">${esc(v)}</a>`:`${esc(k)}: ${esc(v)}`)))}</ul>
   <h3>Mitigation</h3><ul>${li(e.Mitigation.map(m=>`<b>${esc(m.Control)}</b>: ${esc(m.Description)}`))}</ul>
   <h3>Resources</h3><ul>${li(e.Resources.map(r=>`<a href="${esc(r.Link)}">${esc(r.Link)}</a>`))}</ul></div>`;
   document.getElementById('b').onclick=()=>{location.hash=''};
