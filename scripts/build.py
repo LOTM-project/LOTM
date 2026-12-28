@@ -19,7 +19,7 @@ with open(root / "api" / "lotm.csv", "w", newline="") as fh:
         for c in e["Commands"]:
             w.writerow([e["Name"], e["Vendor"], c["Command"], c["Category"], c["MitreID"], c["Privileges"], c["OperatingSystem"], e["Verification"]["Status"]])
 
-REPO = "https://github.com/LOTM-project/lotm-project.github.io/blob/main/"
+REPO = "https://github.com/LOTM-project/LOTM/blob/main/"
 esc = html.escape
 CSS = ("body{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#1f2933}"
        "h1,h2,h3{color:#1b3a5c}code,pre{background:#eef1f5;padding:.1rem .3rem;border-radius:3px}"

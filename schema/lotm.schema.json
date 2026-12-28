@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://example.invalid/lotm/schema/lotm.schema.json",
+  "$id": "https://github.com/LOTM-project/LOTM/blob/main/schema/lotm.schema.json",
   "title": "LOTM entry",
   "type": "object",
   "required": ["Name", "Description", "Vendor", "Author", "Created", "Commands", "Detection", "Mitigation", "Resources", "Verification"],

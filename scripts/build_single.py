@@ -35,7 +35,7 @@ footer{max-width:68rem;margin:0 auto;padding:10px 20px 40px;color:var(--mute);fo
 <script id="d" type="application/json">__DATA__</script>
 <script>
 const D=JSON.parse(document.getElementById('d').textContent),app=document.getElementById('app');
-const REPO='https://github.com/LOTM-project/lotm-project.github.io/blob/main/';
+const REPO='https://github.com/LOTM-project/LOTM/blob/main/';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=e=>e.Slug.toLowerCase();let q='',cat='';
 const cats=[...new Set(D.flatMap(e=>e.Commands.map(c=>c.Category)))].sort();
