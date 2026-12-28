@@ -1,5 +1,5 @@
 Name: opencode
-Vendor: opencode (Anomaly)
+Vendor: opencode project
 Description: Open source coding agent with a background server, a web UI and a pairing flow. The documentation describes listening on all interfaces and an outbound relay ("OpenTunnel") that exposes the server to the internet behind a server password.
 Author: LOTM maintainers
 Created: '2026-12-28'

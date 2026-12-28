@@ -1,5 +1,5 @@
 Name: Amp (amp)
-Vendor: Sourcegraph / Amp
+Vendor: Amp
 Description: Coding agent CLI. Cross-Client Access lets a user continue a running CLI thread from ampcode.com, and a "runner" instance can wait for threads created remotely from the web. Optional terminal access gives the web client a shell on the runner machine.
 Author: LOTM maintainers
 Created: '2026-12-28'

@@ -35,6 +35,8 @@ legitimate product features.
 | `scripts/validate.py` | Schema and reference checks |
 | `scripts/build.py` | Generates `api/lotm.json`, `api/lotm.csv` and the static site in `site/` |
 | `scripts/build_single.py` | Builds the one-file searchable catalog `site/lotm.html` |
+| `scripts/build_pages.py` | Single deploy build: writes the whole site to `dist/` |
+| `_headers` | Security headers applied by Cloudflare Pages |
 
 ```bash
 pip install pyyaml jsonschema
@@ -49,6 +51,17 @@ Each entry states how it was verified (`Verification.Status`): `tested`, `verifi
 been executed in a lab. Treat command behavior, hostnames and file paths as unconfirmed until an entry is marked
 `tested`.
 
-This repository is also the organization's GitHub Pages site. On every push to `main`, `.github/workflows/pages.yml` validates the entries, builds the catalog and deploys it to https://lotm-project.github.io. Generated files are not committed.
+The site is static and generated from `yml/`. Generated files are not committed.
+
+## Deploying (Cloudflare Pages)
+
+Connect this repository to a Cloudflare Pages project with:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `pip install pyyaml && python3 scripts/build_pages.py` |
+| Build output directory | `dist` |
+
+`validate.yml` runs the schema check on GitHub for every push and pull request. Cloudflare builds only need PyYAML.
 
 See `NOTICE.md` for scope and disclaimers and `CONTRIBUTING.md` for how to add an entry. See `LICENSE` for the license.

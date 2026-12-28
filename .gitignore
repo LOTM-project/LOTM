@@ -1,4 +1,5 @@
 site/
 api/
+dist/
 _pages/
 __pycache__/
