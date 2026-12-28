@@ -8,6 +8,7 @@ description: |
 references:
   - https://code.claude.com/docs/en/remote-control
 author: LOTM maintainers
+license: GPL-3.0-only
 date: 2026-12-28
 tags:
   - attack.persistence

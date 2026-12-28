@@ -65,3 +65,15 @@ The repository must be named `lotm-project.github.io` for the site to be served 
 Content is untested unless an entry says otherwise, results may vary, and the project is provided as is. The maintainers are not responsible for the results of use or misuse. All trademarks and registered marks belong to their owners, and the project is not affiliated with them. Read the full text in `NOTICE.md` before using anything here.
 
 See `NOTICE.md` for scope and disclaimers and `CONTRIBUTING.md` for how to add an entry. See `LICENSE` for the license.
+
+## License
+
+Copyright (c) 2026 LOTM-project contributors.
+
+Everything in this repository, including the entries, documentation, Sigma rules and scripts, is licensed under the
+GNU General Public License, version 3 only (SPDX: `GPL-3.0-only`). The full text is in `LICENSE`.
+
+In practice, the GPL requires anyone who redistributes this material, or a work based on it, to keep the copyright
+notice and license text, to state their changes, and to release the result under the same license with its source.
+Using the published website or API files to look something up does not trigger those terms. Whether a particular
+product that bundles the data counts as a derived work is a question for the reuser's own counsel.

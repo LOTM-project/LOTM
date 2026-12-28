@@ -7,6 +7,7 @@ description: |
 references:
   - https://docs.openhands.dev/openhands/usage/cli/web-interface
 author: LOTM maintainers
+license: GPL-3.0-only
 date: 2026-12-28
 tags:
   - attack.command-and-control

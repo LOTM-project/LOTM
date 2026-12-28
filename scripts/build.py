@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
 """Generate api/lotm.json, api/lotm.csv and a static site in site/ from yml/."""
 import csv, html, json, os, pathlib, yaml
 

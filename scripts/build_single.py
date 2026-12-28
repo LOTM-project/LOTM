@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
 """Build site/lotm.html: one self-contained, searchable page with all entries embedded."""
 import json, os, pathlib
 
