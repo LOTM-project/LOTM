@@ -1,0 +1,29 @@
+title: OpenClaw Node Join or Remote Tunnel Started
+id: a93c5d71-6b02-4e18-9f4a-2d7e8b1c0f55
+status: experimental
+description: |
+  Detects OpenClaw joining a Gateway as a node, or an SSH local forward to the documented default Gateway port 18789.
+  Written from the vendor documentation, not tested against live telemetry.
+references:
+  - https://docs.openclaw.ai/gateway/remote
+author: LOTM maintainers
+date: 2026-12-28
+tags:
+  - attack.command-and-control
+  - attack.t1219
+logsource:
+  category: process_creation
+detection:
+  selection_join:
+    CommandLine|contains|all:
+      - 'openclaw'
+      - ' node join'
+  selection_ssh:
+    CommandLine|contains|all:
+      - 'ssh'
+      - '-L'
+      - '18789'
+  condition: selection_join or selection_ssh
+falsepositives:
+  - Approved use of OpenClaw. Scope to hosts where it is not expected.
+level: medium

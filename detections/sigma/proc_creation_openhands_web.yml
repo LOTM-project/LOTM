@@ -1,0 +1,29 @@
+title: OpenHands Web Interface Started
+id: 5e7a9b1d-3c20-4f68-a4b2-0d9c8e7f6a88
+status: experimental
+description: |
+  Detects openhands web or serve started, or bound to all interfaces. Written from the vendor documentation, not
+  tested against live telemetry.
+references:
+  - https://docs.openhands.dev/openhands/usage/cli/web-interface
+author: LOTM maintainers
+date: 2026-12-28
+tags:
+  - attack.command-and-control
+  - attack.t1219
+logsource:
+  category: process_creation
+detection:
+  selection_bin:
+    - Image|endswith:
+        - '/openhands'
+        - '\openhands.exe'
+    - CommandLine|contains: 'openhands'
+  selection_web:
+    CommandLine|contains:
+      - ' web'
+      - ' serve'
+  condition: selection_bin and selection_web
+falsepositives:
+  - Developers running the UI locally. The vendor's documented default host for web is 0.0.0.0, so review the listen address.
+level: low

@@ -1,0 +1,32 @@
+title: Claude Code Remote Control Started
+id: 5b1f3c2e-8d44-4a6f-9c1e-3a7d2b9e0f11
+status: experimental
+description: |
+  Detects Claude Code launched with a documented Remote Control argument. Remote Control exposes the local
+  session to a claude.ai account, so on non-developer hosts it is a remote access path. Written from the
+  vendor documentation and not yet tested against live telemetry.
+references:
+  - https://code.claude.com/docs/en/remote-control
+author: LOTM maintainers
+date: 2026-12-28
+tags:
+  - attack.command-and-control
+  - attack.t1219
+logsource:
+  category: process_creation
+detection:
+  selection_bin:
+    - Image|endswith:
+        - '/claude'
+        - '\claude.exe'
+    - CommandLine|contains: 'claude'
+  selection_args:
+    - CommandLine|contains:
+        - ' remote-control'
+        - ' --remote-control'
+        - ' --rc'
+    - CommandLine|endswith: ' rc'
+  condition: selection_bin and selection_args
+falsepositives:
+  - Developers who use Remote Control on approved workstations. Scope the rule to hosts where Claude Code is not expected.
+level: medium

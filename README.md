@@ -1,4 +1,54 @@
-# lotm-project.github.io
+# LOTM: Living Off the Model
 
-Generated site for [LOTM (Living Off the Model)](https://github.com/LOTM-project/LOTM). Do not edit by hand: the
-files here are regenerated from the data repository with `scripts/export_site.py`.
+LOTM is a curated, community-maintainable catalog of legitimate AI agents, coding CLIs and model runtimes whose
+built-in features provide **remote access** to an endpoint. It follows the structure of
+[LOLBAS](https://lolbas-project.github.io/) (one YAML file per tool, a schema, generated API files) and is aimed at
+defenders: every entry carries detection and mitigation guidance next to the documented capability.
+
+## Why it exists
+
+Several AI agents can run shell commands and read files on a host, and some now ship a feature that lets a cloud
+account drive that session from a browser or phone. The host only makes outbound HTTPS connections to a
+well-known vendor, so the channel looks like normal developer traffic. That is the same property that makes
+LOLBins useful to attackers and worth cataloguing for defenders.
+
+## Inclusion criteria
+
+A tool is listed when all of these hold:
+
+1. It is a legitimate, vendor-distributed AI agent, CLI, IDE agent or model runtime.
+2. A documented feature lets someone other than the local terminal user reach the agent, its shell or its files
+   from another device or network location (relay, tunnel, listener, messaging bridge).
+3. The behavior is described in vendor documentation or reproduced and recorded in the entry.
+
+Not listed: malware, jailbreaks, prompt-injection payloads, or model-weight attacks. This project is about abuse of
+legitimate product features.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `yml/Agents/*.yml` | One entry per tool |
+| `schema/lotm.schema.json` | JSON Schema every entry must satisfy |
+| `detections/sigma/` | Sigma rules referenced by entries |
+| `candidates/` | Tools under research, not yet listed |
+| `scripts/validate.py` | Schema and reference checks |
+| `scripts/build.py` | Generates `api/lotm.json`, `api/lotm.csv` and the static site in `site/` |
+| `scripts/build_single.py` | Builds the one-file searchable catalog `site/lotm.html` |
+
+```bash
+pip install pyyaml jsonschema
+python3 scripts/validate.py
+python3 scripts/build.py
+```
+
+## Verification status
+
+Each entry states how it was verified (`Verification.Status`): `tested`, `verified-vendor-docs`,
+`vendor-docs-search-summary` or `unverified`. The eight current entries (Claude Code, GitHub Copilot CLI, OpenAI Codex CLI, opencode, OpenClaw, goose, Amp, OpenHands) were written from vendor documentation and have **not**
+been executed in a lab. Treat command behavior, hostnames and file paths as unconfirmed until an entry is marked
+`tested`.
+
+This repository is also the organization's GitHub Pages site. On every push to `main`, `.github/workflows/pages.yml` validates the entries, builds the catalog and deploys it to https://lotm-project.github.io. Generated files are not committed.
+
+See `NOTICE.md` for scope and disclaimers and `CONTRIBUTING.md` for how to add an entry. See `LICENSE` for the license.

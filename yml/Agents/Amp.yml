@@ -1,0 +1,69 @@
+Name: Amp (amp)
+Vendor: Sourcegraph / Amp
+Description: Coding agent CLI. Cross-Client Access lets a user continue a running CLI thread from ampcode.com, and a "runner" instance can wait for threads created remotely from the web. Optional terminal access gives the web client a shell on the runner machine.
+Author: LOTM maintainers
+Created: '2026-12-28'
+Verification:
+  Status: verified-vendor-docs
+  Date: '2026-12-28'
+  Basis: Read from the vendor's Runners and Cross-Client Access documentation pages. Behavior was not executed or tested by the maintainers.
+Commands:
+  - Command: amp --no-tui --runner-id <id>
+    Description: Starts a runner-only Amp instance that waits for and runs remotely created threads in the current directory without opening the TUI. Runner IDs must be valid hostnames. A directory-serving option for multiple directories is also documented.
+    Usecase: Headless host that accepts agent tasks from the account's web client, with the agent's tools running on the host.
+    Category: Remote Access
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - amp installed and signed in to an Amp account
+      - Cross-Client Access not disabled by workspace admins (documented as enabled by default)
+  - Command: amp --no-tui --runner-id <id> --remote-control-terminal
+    Description: Adds web terminal access to the runner. The terminal runs in tmux, and the runner warns at startup if tmux is missing.
+    Usecase: Interactive shell on the host reached from the vendor's web client.
+    Category: Remote Access
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Linux, macOS (tmux required)
+    Preconditions:
+      - tmux installed on the host
+      - Same as the runner command
+  - Command: AMP_REMOTE_CONTROL_TERMINAL=1   (environment variable; the --remote-control-terminal flag takes precedence)
+    Description: Documented environment switch that enables terminal access when no flag is given.
+    Usecase: Enables the terminal channel without a visible command-line argument.
+    Category: Persistence
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - Ability to set the variable in the Amp process environment
+  - Command: amp --no-tui --runner-id <id> --share-network
+    Description: Lets the account's cloud sandboxes ("orbs") route web traffic through the runner's network connection. The docs say orbs connect only to public internet addresses and cannot reach the runner's local network.
+    Usecase: Proxying traffic through the host.
+    Category: Tunnel
+    Privileges: User
+    MitreID: T1090
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - Same as the runner command, and Orb Network Routing not disabled by workspace admins
+Artifacts:
+  - {Type: Process, Value: "amp with --no-tui, --runner-id, --remote-control-terminal, --remote-control-portals or --share-network"}
+  - {Type: EnvVar, Value: AMP_REMOTE_CONTROL_TERMINAL}
+  - {Type: Process, Value: "tmux session started by an amp process"}
+  - {Type: Hostname, Value: ampcode.com, Note: "account and web client; the specific endpoints the CLI uses were not documented in the pages read"}
+Detection:
+  - Sigma: detections/sigma/proc_creation_amp_runner.yml
+  - Note: Alert on amp runner arguments on hosts where Amp is not an approved tool, and on tmux spawned by amp.
+Mitigation:
+  - Control: Workspace admin setting
+    Description: Admins can disable Cross-Client Access in Member Settings. With it off, members cannot send messages to CLI threads from the web or start threads on runners from outside the CLI. The vendor says it is enabled by default.
+  - Control: Passkey authentication
+    Description: The vendor documents a passkey requirement for web and app interaction with the agent, enforceable for all workspace members.
+  - Control: Orb Network Routing setting
+    Description: Admins can turn Orb Network Routing off for every member.
+  - Control: Application allow-listing
+    Description: Block or alert on amp where it is not an approved tool.
+Resources:
+  - Link: https://ampcode.com/docs/cli/runners
+  - Link: https://ampcode.com/docs/cli/remote-control
+Acknowledgement: []

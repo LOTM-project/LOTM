@@ -1,0 +1,57 @@
+Name: OpenAI Codex CLI (codex)
+Vendor: OpenAI
+Description: Coding agent CLI. Its app-server can listen on a WebSocket or Unix socket, and the CLI terminal UI can attach to it from another machine with --remote. The agent's shell and file tools run on the machine that hosts the app-server.
+Author: LOTM maintainers
+Created: '2026-12-28'
+Verification:
+  Status: verified-vendor-docs
+  Date: '2026-12-28'
+  Basis: Read from the vendor's app-server documentation page. The page states the WebSocket transport is experimental and unsupported. Behavior was not executed or tested by the maintainers.
+Commands:
+  - Command: codex app-server --listen ws://0.0.0.0:4500
+    Description: Starts a WebSocket listener on a non-loopback address. The vendor documents that non-loopback WebSocket listeners currently allow unauthenticated connections by default during rollout, and that WebSocket auth should be configured first (--ws-auth capability-token or signed-bearer-token). The address and port here are examples.
+    Usecase: Turns the host into an inbound-reachable endpoint for a Codex agent. A client that can reach the port can attach with codex --remote.
+    Category: Network Exposure
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux (Codex CLI platforms)
+    Preconditions:
+      - codex CLI installed and authenticated to a model provider on the host
+      - Network path from the controlling client to the chosen port (no outbound relay is involved in this mode)
+      - If WebSocket auth is configured, the controller needs the token
+  - Command: codex --remote wss://host:4500 --remote-auth-token-env CODEX_REMOTE_TOKEN
+    Description: Client side. Attaches the Codex terminal UI to a remote app-server. Accepts ws://, wss://, unix:// and unix://PATH endpoints.
+    Usecase: Interactive control of an agent running on another host.
+    Category: Remote Access
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - A reachable app-server and, where configured, its bearer token
+  - Command: codex app-server --listen unix://
+    Description: Listens on Codex's default Unix control socket. Local only by itself, but the vendor says plain WebSockets are suitable for SSH port-forwarded use, so it can be combined with an SSH tunnel.
+    Usecase: Local or SSH-forwarded access to an agent process.
+    Category: Tunnel
+    Privileges: User
+    MitreID: T1021.004
+    OperatingSystem: Linux, macOS
+    Preconditions:
+      - Shell access to start the process and an SSH path for remote use
+Artifacts:
+  - {Type: Process, Value: "codex with the app-server subcommand and a --listen argument, or codex with --remote"}
+  - {Type: Process, Value: "Listening TCP socket from a codex process on a non-loopback address"}
+  - {Type: File, Value: "$HOME/.codex/app-server-token", Note: "path used in the vendor's example for a token file; not a fixed requirement"}
+Detection:
+  - Sigma: detections/sigma/proc_creation_codex_app_server_listen.yml
+  - Note: Alert on listening sockets owned by codex on non-loopback addresses, and on /readyz or /healthz probes if HTTP logs exist for that port.
+  - Note: Connection content on a ws:// listener is unencrypted. wss:// requires TLS in front of the listener.
+Mitigation:
+  - Control: Do not expose app-server
+    Description: Keep --listen on stdio (the default) or loopback. The vendor documents that non-loopback WebSocket listeners may accept unauthenticated clients.
+  - Control: Host firewall
+    Description: Block inbound connections to the app-server port on developer and server hosts.
+  - Control: Application allow-listing
+    Description: Block or alert on codex app-server on hosts where it is not an approved tool.
+Resources:
+  - Link: https://developers.openai.com/codex/app-server
+Acknowledgement: []

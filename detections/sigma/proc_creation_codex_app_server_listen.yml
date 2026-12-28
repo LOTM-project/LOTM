@@ -1,0 +1,32 @@
+title: Codex CLI App Server Listener Started
+id: 7d2a9e15-4c63-4f08-b1a7-9e03c5d8a633
+status: experimental
+description: |
+  Detects the Codex CLI app-server started with a --listen address, or the CLI attaching with --remote. A ws:// or
+  wss:// listener on a non-loopback address makes the host reachable by an inbound agent client. Written from the vendor
+  documentation, not tested against live telemetry.
+references:
+  - https://developers.openai.com/codex/app-server
+author: LOTM maintainers
+date: 2026-12-28
+tags:
+  - attack.command-and-control
+  - attack.t1219
+logsource:
+  category: process_creation
+detection:
+  selection_bin:
+    - Image|endswith:
+        - '/codex'
+        - '\codex.exe'
+    - CommandLine|contains: 'codex'
+  selection_listen:
+    CommandLine|contains|all:
+      - 'app-server'
+      - '--listen'
+  selection_remote:
+    CommandLine|contains: ' --remote '
+  condition: selection_bin and (selection_listen or selection_remote)
+falsepositives:
+  - Developers using the local app-server over stdio or loopback. Review the listen address.
+level: medium

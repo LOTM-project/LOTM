@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="LOTM: Living Off the Model">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16314f"/>
+      <stop offset="1" stop-color="#1f4a78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <!-- faint grid -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 80H1280M0 160H1280M0 240H1280M0 320H1280M0 400H1280M0 480H1280M0 560H1280"/>
+    <path d="M80 0V640M160 0V640M240 0V640M320 0V640M400 0V640M480 0V640M560 0V640M640 0V640M720 0V640M800 0V640M880 0V640M960 0V640M1040 0V640M1120 0V640M1200 0V640"/>
+  </g>
+  <!-- mark -->
+  <g transform="translate(110 112)">
+    <rect x="0" y="0" width="200" height="200" rx="38" fill="#f5f7fa"/>
+    <path d="M58 62 L110 100 L58 138" fill="none" stroke="#1b3a5c" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="108" y="130" width="46" height="14" rx="4" fill="#1f5fa8"/>
+    <!-- relay links leaving the host -->
+    <g stroke="#9fb3c8" stroke-width="3" fill="none">
+      <path d="M200 70 H262 L300 34"/>
+      <path d="M200 100 H318"/>
+      <path d="M200 130 H262 L300 166"/>
+    </g>
+    <g fill="#f5f7fa">
+      <circle cx="300" cy="34" r="9"/>
+      <circle cx="318" cy="100" r="9"/>
+      <circle cx="300" cy="166" r="9"/>
+    </g>
+  </g>
+  <!-- text -->
+  <text x="110" y="470" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="132" font-weight="700" letter-spacing="2" fill="#ffffff">LOTM</text>
+  <text x="114" y="530" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="400" fill="#d9e2ec">Living Off the Model</text>
+  <text x="114" y="578" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="400" fill="#9fb3c8">Remote access features in AI agents: detections and mitigations</text>
+</svg>

@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/lotm/schema/lotm.schema.json",
+  "title": "LOTM entry",
+  "type": "object",
+  "required": ["Name", "Description", "Vendor", "Author", "Created", "Commands", "Detection", "Mitigation", "Resources", "Verification"],
+  "additionalProperties": false,
+  "properties": {
+    "Name": {"type": "string", "minLength": 1},
+    "Description": {"type": "string", "minLength": 1},
+    "Vendor": {"type": "string"},
+    "Author": {"type": "string"},
+    "Created": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "Verification": {
+      "type": "object",
+      "required": ["Status", "Date", "Basis"],
+      "additionalProperties": false,
+      "properties": {
+        "Status": {"enum": ["verified-vendor-docs", "vendor-docs-search-summary", "tested", "unverified"]},
+        "Date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "Basis": {"type": "string"}
+      }
+    },
+    "Commands": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["Command", "Description", "Usecase", "Category", "Privileges", "MitreID", "OperatingSystem", "Preconditions"],
+        "additionalProperties": false,
+        "properties": {
+          "Command": {"type": "string"},
+          "Description": {"type": "string"},
+          "Usecase": {"type": "string"},
+          "Category": {"enum": ["Remote Access", "Persistence", "Execute", "Exfiltration", "Network Exposure", "Tunnel"]},
+          "Privileges": {"enum": ["User", "Administrator", "root"]},
+          "MitreID": {"type": "string", "pattern": "^T\\d{4}(\\.\\d{3})?$"},
+          "OperatingSystem": {"type": "string"},
+          "Preconditions": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+        }
+      }
+    },
+    "Artifacts": {"type": "array", "items": {"type": "object", "required": ["Type", "Value"], "properties": {"Type": {"enum": ["File", "Setting", "EnvVar", "Hostname", "Process"]}, "Value": {"type": "string"}, "Note": {"type": "string"}}, "additionalProperties": false}},
+    "Detection": {"type": "array", "minItems": 1, "items": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}}},
+    "Mitigation": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["Control", "Description"], "additionalProperties": false, "properties": {"Control": {"type": "string"}, "Description": {"type": "string"}}}},
+    "Resources": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["Link"], "properties": {"Link": {"type": "string", "pattern": "^https://"}}, "additionalProperties": false}},
+    "Acknowledgement": {"type": "array", "items": {"type": "object"}}
+  }
+}

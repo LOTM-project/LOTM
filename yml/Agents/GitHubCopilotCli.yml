@@ -1,0 +1,55 @@
+Name: GitHub Copilot CLI (copilot)
+Vendor: GitHub
+Description: Agentic terminal client for GitHub Copilot. Its remote control feature lets the same GitHub account view, steer and approve permission prompts for a running CLI session from github.com or GitHub Mobile. Shell commands and file operations run on the endpoint.
+Author: LOTM maintainers
+Created: '2026-12-28'
+Verification:
+  Status: verified-vendor-docs
+  Date: '2026-12-28'
+  Basis: Read from the vendor's "steer remotely" documentation page. The page says remote control is off by default. Behavior was not executed or tested by the maintainers.
+Commands:
+  - Command: copilot --remote
+    Description: Starts a CLI session with remote control enabled. A link and QR code are shown for opening the session on github.com or GitHub Mobile. The documentation notes it does not work with programmatic --prompt use.
+    Usecase: Remote interactive access to an AI agent session on the host, brokered by GitHub.
+    Category: Remote Access
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux (Copilot CLI platforms)
+    Preconditions:
+      - copilot CLI installed and signed in to a GitHub account with Copilot access
+      - Account-level "Accept remote connections" turned on (via /environments, Incoming connections)
+      - Not blocked by enterprise managed settings
+      - Machine online with the session running in a terminal
+  - Command: /remote on   (inside an interactive session; /remote off ends it)
+    Description: Enables remote control for the current session once Incoming connections is on.
+    Usecase: Converting a running session into a remotely steerable one.
+    Category: Remote Access
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - Same as copilot --remote
+  - Command: /environments -> Incoming connections -> "Publish new sessions by default" On
+    Description: Documented preference, saved for future CLI runs, that makes new interactive sessions remotely accessible by default.
+    Usecase: Persistence of remote reachability across sessions.
+    Category: Persistence
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - Interactive access to the CLI on the host
+Artifacts:
+  - {Type: Process, Value: "copilot with --remote, or a long-running interactive copilot session"}
+  - {Type: Setting, Value: "Accept remote connections / Publish new sessions by default", Note: "saved CLI preferences; storage location not documented in the page reviewed"}
+Detection:
+  - Note: Alert on copilot execution with --remote on hosts where it is not an approved tool.
+  - Note: GitHub hostnames and the persisted preference file path were not documented in the sources reviewed. Fill these in after testing and mark the entry as tested.
+Mitigation:
+  - Control: Enterprise managed settings
+    Description: The vendor documents that enterprise owners can restrict remote control of sessions hosted on a device, either disabling it or limiting it to controlling clients that are SSO-authorized for specific organizations.
+  - Control: Local preference
+    Description: Setting Accept remote connections to Off in /environments disables incoming account connections on that machine.
+Resources:
+  - Link: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/steer-remotely
+  - Link: https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-remote-control
+Acknowledgement: []

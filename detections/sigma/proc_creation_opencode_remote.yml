@@ -1,0 +1,37 @@
+title: opencode Remote Pairing or Network Server Started
+id: e41b7c90-12a5-4d7e-8f36-5b9a0c2d7e44
+status: experimental
+description: |
+  Detects opencode started with the documented pair --remote relay flow or serving on all interfaces. Written from
+  the vendor documentation, not tested against live telemetry.
+references:
+  - https://opencode.ai/docs/cli/web/
+author: LOTM maintainers
+date: 2026-12-28
+tags:
+  - attack.command-and-control
+  - attack.t1572
+logsource:
+  category: process_creation
+detection:
+  selection_bin:
+    - Image|endswith:
+        - '/opencode'
+        - '\opencode.exe'
+    - CommandLine|contains: 'opencode'
+  selection_pair:
+    CommandLine|contains|all:
+      - ' pair'
+      - '--remote'
+  selection_serve:
+    CommandLine|contains|all:
+      - ' serve'
+      - '0.0.0.0'
+  selection_service:
+    CommandLine|contains|all:
+      - 'service set hostname'
+      - '0.0.0.0'
+  condition: selection_bin and (selection_pair or selection_serve or selection_service)
+falsepositives:
+  - Approved developer or lab use.
+level: medium
