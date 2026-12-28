@@ -19,6 +19,7 @@ with open(root / "api" / "lotm.csv", "w", newline="") as fh:
         for c in e["Commands"]:
             w.writerow([e["Name"], e["Vendor"], c["Command"], c["Category"], c["MitreID"], c["Privileges"], c["OperatingSystem"], e["Verification"]["Status"]])
 
+REPO = "https://github.com/LOTM-project/lotm-project.github.io/blob/main/"
 esc = html.escape
 CSS = ("body{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#1f2933}"
        "h1,h2,h3{color:#1b3a5c}code,pre{background:#eef1f5;padding:.1rem .3rem;border-radius:3px}"
@@ -41,7 +42,9 @@ for e in entries:
         f"<p><span class=tag>{esc(c['Category'])}</span> <span class=tag>{esc(c['MitreID'])}</span> <span class=tag>{esc(c['Privileges'])}</span> <span class=tag>{esc(c['OperatingSystem'])}</span></p>"
         f"<p><b>Preconditions:</b></p><ul>{''.join(f'<li>{esc(p)}</li>' for p in c['Preconditions'])}</ul>" for c in e["Commands"])
     art = "".join(f"<li>{esc(a['Type'])}: <code>{esc(a['Value'])}</code> {esc(a.get('Note',''))}</li>" for a in e.get("Artifacts", []))
-    det = "".join(f"<li>{esc(k)}: {esc(v)}</li>" for d in e["Detection"] for k, v in d.items())
+    det = "".join(
+        f"<li>Sigma: <a href='{REPO}{esc(v)}'>{esc(v)}</a></li>" if k == "Sigma" else f"<li>{esc(k)}: {esc(v)}</li>"
+        for d in e["Detection"] for k, v in d.items())
     mit = "".join(f"<li><b>{esc(m['Control'])}</b>: {esc(m['Description'])}</li>" for m in e["Mitigation"])
     res = "".join(f"<li><a href='{esc(r['Link'])}'>{esc(r['Link'])}</a></li>" for r in e["Resources"])
     v = e["Verification"]
