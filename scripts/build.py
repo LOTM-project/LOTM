@@ -26,8 +26,13 @@ CSS = ("body{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto
        "table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd2d9;padding:.4rem;text-align:left;vertical-align:top}"
        "th{background:#e4e9f0}.tag{background:#d9e2ec;border-radius:3px;padding:0 .4rem;font-size:.85em}a{color:#1f5fa8}")
 
+FOOTER = ("Untested unless the entry says tested. Results may vary. Provided as is, without warranty. The maintainers are not responsible for the results of use or misuse. "
+          "Product names, trademarks and registered marks belong to their owners, and this project is not affiliated with or endorsed by them. "
+          f"Full text: <a href='{REPO}NOTICE.md'>NOTICE.md</a>.")
+
+
 def page(title, body):
-    return f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>{esc(title)}</title><style>{CSS}</style><body>{body}</body></html>"
+    return f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>{esc(title)}</title><style>{CSS}</style><body>{body}<hr><p><small>{FOOTER}</small></p></body></html>"
 
 site = root / "site"
 (site / "entries").mkdir(parents=True, exist_ok=True)

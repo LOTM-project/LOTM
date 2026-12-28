@@ -31,7 +31,7 @@ footer{max-width:68rem;margin:0 auto;padding:10px 20px 40px;color:var(--mute);fo
 <header><div class="w"><h1>LOTM: Living Off the Model</h1>
 <p>Legitimate AI agents and coding CLIs that ship features giving remote access to a machine, with detection and mitigation notes for defenders.</p></div></header>
 <main id="app"></main>
-<footer>Reports on publicly documented vendor features for defensive use. Not legal, compliance or security advice. Entries marked verified-vendor-docs were read from vendor documentation and have not been run in a lab. MITRE mappings are best-fit.</footer>
+<footer>Untested unless an entry says <b>tested</b>. Results may vary. Provided as is, without warranty. The maintainers are not responsible for the results of use or misuse. Use only on systems you own or are authorized to test. Product names, trademarks and registered marks belong to their owners, and this project is not affiliated with or endorsed by them. MITRE ATT&amp;CK is a registered trademark of The MITRE Corporation. Not legal, compliance or security advice. Full text: <a href="__REPO__NOTICE.md">NOTICE.md</a>.</footer>
 <script id="d" type="application/json">__DATA__</script>
 <script>
 const D=JSON.parse(document.getElementById('d').textContent),app=document.getElementById('app');
