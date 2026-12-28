@@ -36,7 +36,6 @@ legitimate product features.
 | `scripts/build.py` | Generates `api/lotm.json`, `api/lotm.csv` and the static site in `site/` |
 | `scripts/build_single.py` | Builds the one-file searchable catalog `site/lotm.html` |
 | `scripts/build_pages.py` | Single deploy build: writes the whole site to `dist/` |
-| `_headers` | Security headers applied by Cloudflare Pages |
 
 ```bash
 pip install pyyaml jsonschema
@@ -53,15 +52,12 @@ been executed in a lab. Treat command behavior, hostnames and file paths as unco
 
 The site is static and generated from `yml/`. Generated files are not committed.
 
-## Deploying (Cloudflare Pages)
+## Deploying (GitHub Pages)
 
-Connect this repository to a Cloudflare Pages project with:
+`.github/workflows/pages.yml` validates the entries, runs `scripts/build_pages.py` and deploys `dist/` on every push to `main`. In the repository settings, Pages must use Source: GitHub Actions.
 
-| Setting | Value |
-| --- | --- |
-| Build command | `pip install pyyaml && python3 scripts/build_pages.py` |
-| Build output directory | `dist` |
+The repository must be named `lotm-project.github.io` for the site to be served at https://lotm-project.github.io. Links to Sigma rule files follow the repository name automatically (from `GITHUB_REPOSITORY` in CI).
 
-`validate.yml` runs the schema check on GitHub for every push and pull request. Cloudflare builds only need PyYAML.
+`validate.yml` runs the schema check for every push and pull request.
 
 See `NOTICE.md` for scope and disclaimers and `CONTRIBUTING.md` for how to add an entry. See `LICENSE` for the license.
