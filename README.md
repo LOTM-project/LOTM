@@ -56,7 +56,7 @@ The site is static and generated from `yml/`. Generated files are not committed.
 
 `.github/workflows/pages.yml` validates the entries, runs `scripts/build_pages.py` and deploys `dist/` on every push to `main`. In the repository settings, Pages must use Source: GitHub Actions.
 
-All links in the site are relative, so it works at the root of a domain or under a path such as `/LOTM/`.
+The repository must be named `lotm-project.github.io` for the site to be served at https://lotm-project.github.io. Links to Sigma rule files follow the repository name automatically (from `GITHUB_REPOSITORY` in CI).
 
 `validate.yml` runs the schema check for every push and pull request.
 

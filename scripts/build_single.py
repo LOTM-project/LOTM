@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build site/lotm.html: one self-contained, searchable page with all entries embedded."""
-import json, pathlib
+import json, os, pathlib
 
 root = pathlib.Path(__file__).resolve().parent.parent
 data = json.loads((root / "api" / "lotm.json").read_text())
@@ -35,7 +35,7 @@ footer{max-width:68rem;margin:0 auto;padding:10px 20px 40px;color:var(--mute);fo
 <script id="d" type="application/json">__DATA__</script>
 <script>
 const D=JSON.parse(document.getElementById('d').textContent),app=document.getElementById('app');
-const REPO='https://github.com/LOTM-project/LOTM/blob/main/';
+const REPO='__REPO__';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=e=>e.Slug.toLowerCase();let q='',cat='';
 const cats=[...new Set(D.flatMap(e=>e.Commands.map(c=>c.Category)))].sort();
@@ -63,5 +63,5 @@ addEventListener('hashchange',route);route();
 </script></body></html>"""
 out = root / "site"
 out.mkdir(exist_ok=True)
-(out / "lotm.html").write_text(TEMPLATE.replace("__DATA__", payload))
+(out / "lotm.html").write_text(TEMPLATE.replace("__DATA__", payload).replace("__REPO__", "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "LOTM-project/lotm-project.github.io") + "/blob/main/"))
 print("wrote site/lotm.html", len(TEMPLATE) + len(payload), "bytes")
