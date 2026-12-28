@@ -1,0 +1,59 @@
+Name: opencode
+Vendor: opencode (Anomaly)
+Description: Open source coding agent with a background server, a web UI and a pairing flow. The documentation describes listening on all interfaces and an outbound relay ("OpenTunnel") that exposes the server to the internet behind a server password.
+Author: LOTM maintainers
+Created: '2026-12-28'
+Verification:
+  Status: verified-vendor-docs
+  Date: '2026-12-28'
+  Basis: Read from the vendor's web/server documentation page. The page shows the server listens on localhost by default. Behavior was not executed or tested by the maintainers. The page was read as rendered text, so exact flag spelling should be rechecked.
+Commands:
+  - Command: opencode pair --remote
+    Description: Creates a tunnel through the public relay at opentunnel.xyz so the local server can be reached from anywhere. The first run asks for confirmation; without an interactive terminal it fails unless --yes is passed. Documentation says traffic is end-to-end encrypted and access requires the server password. OPENTUNNEL_API can point to a different relay.
+    Usecase: Internet-reachable access to an agent that can run commands on the host, brokered by a relay (vendor-run by default, attacker-run if OPENTUNNEL_API is changed).
+    Category: Tunnel
+    Privileges: User
+    MitreID: T1572
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - opencode installed with its background service available
+      - Confirmation accepted, or --yes supplied
+      - Outbound HTTPS to the relay host
+      - Server password known to the controller (pairing generates it)
+  - Command: opencode serve --hostname 0.0.0.0 --port 4096
+    Description: Runs the server in the foreground on all interfaces and prints a server password. Also available as `opencode service set hostname 0.0.0.0` for the background service.
+    Usecase: Inbound-reachable agent server on a chosen port.
+    Category: Network Exposure
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - Inbound network path to the port
+      - The server password
+  - Command: opencode service set remote false   (state change; later runs skip the prompt)
+    Description: The vendor documents that once the exposure prompt has been accepted, later pair --remote runs skip it even after remote access has been turned off.
+    Usecase: Defender note, a past acceptance can allow later silent re-enabling.
+    Category: Persistence
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - Prior acceptance of the exposure prompt on that account
+Artifacts:
+  - {Type: Process, Value: "opencode with serve, service, web or pair arguments"}
+  - {Type: EnvVar, Value: OPENTUNNEL_API, Note: "overrides the relay URL"}
+  - {Type: Hostname, Value: opentunnel.xyz, Note: "default relay named in the vendor docs"}
+  - {Type: Process, Value: "Listening socket owned by opencode on a non-loopback address; documented default ports 49374 (macOS, Linux, WSL) and 28894 (Windows)"}
+Detection:
+  - Sigma: detections/sigma/proc_creation_opencode_remote.yml
+  - Note: DNS or proxy logs for opentunnel.xyz from hosts with no approved opencode use. Also alert on a custom OPENTUNNEL_API value, which points at a non-default relay.
+Mitigation:
+  - Control: Egress filtering
+    Description: Block the default relay hostname where the tool is not approved.
+  - Control: Application allow-listing
+    Description: Block or alert on opencode on hosts where it is not an approved tool.
+  - Control: Host firewall
+    Description: Keep the server on localhost, the vendor default.
+Resources:
+  - Link: https://opencode.ai/docs/cli/web/
+Acknowledgement: []

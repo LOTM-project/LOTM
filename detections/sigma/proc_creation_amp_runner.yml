@@ -1,0 +1,31 @@
+title: Amp Runner or Remote Terminal Access Started
+id: c2d4f6a8-1b3e-4a50-9d7c-8e6f0a1b2c77
+status: experimental
+description: |
+  Detects Amp started as a runner (--no-tui) or with remote terminal or portal access enabled. Written from the
+  vendor documentation, not tested against live telemetry.
+references:
+  - https://ampcode.com/docs/cli/runners
+author: LOTM maintainers
+date: 2026-12-28
+tags:
+  - attack.command-and-control
+  - attack.t1219
+logsource:
+  category: process_creation
+detection:
+  selection_bin:
+    - Image|endswith:
+        - '/amp'
+        - '\amp.exe'
+    - CommandLine|contains: 'amp '
+  selection_args:
+    CommandLine|contains:
+      - '--no-tui'
+      - '--remote-control-terminal'
+      - '--remote-control-portals'
+      - '--runner-id'
+  condition: selection_bin and selection_args
+falsepositives:
+  - Approved Amp runner deployments. The 'amp ' substring is broad, so scope to hosts where Amp is not expected.
+level: medium

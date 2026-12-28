@@ -1,0 +1,57 @@
+Name: OpenHands (openhands)
+Vendor: OpenHands
+Description: Open source coding agent. The legacy CLI can serve its terminal UI as a web app, and the newer Agent Canvas serves a browser UI backed by an agent server. A reachable server gives the browser user the agent's ability to run commands.
+Author: LOTM maintainers
+Created: '2026-12-28'
+Verification:
+  Status: verified-vendor-docs
+  Date: '2026-12-28'
+  Basis: Read from the vendor's web interface and Agent Canvas setup pages. The web interface page says the CLI is no longer actively maintained. Behavior was not executed or tested by the maintainers.
+Commands:
+  - Command: openhands web --host 0.0.0.0 --port 12000
+    Description: Launches the CLI terminal UI as a web application. The documented default host is 0.0.0.0 and the default port is 12000. The vendor warns that the web interface provides full access to OpenHands capabilities. The page does not describe built-in authentication.
+    Usecase: Browser access to an agent on the host from any machine that can reach the port.
+    Category: Network Exposure
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - openhands CLI installed and a model provider configured
+      - Network path to the port
+  - Command: ssh -L 12000:localhost:12000 user@remote-server
+    Description: Documented method for reaching a remote openhands web instance through an SSH tunnel.
+    Usecase: Reaching the agent UI from another machine.
+    Category: Tunnel
+    Privileges: User
+    MitreID: T1572
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - SSH access to the host
+  - Command: Agent Canvas with --public and LOCAL_BACKEND_API_KEY
+    Description: Public mode is documented as intended for deployments reachable beyond localhost and requires LOCAL_BACKEND_API_KEY. The vendor warns that anyone who can reach the frontend can obtain an embedded session key if AGENT_CANVAS_ALLOW_LAN_SESSION_KEY is enabled, and says to enable it only with the port restricted to localhost.
+    Usecase: Internet-reachable agent backend protected by an API key.
+    Category: Network Exposure
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux (Docker or Node)
+    Preconditions:
+      - Agent Canvas installed, network path to the port, and the API key
+Artifacts:
+  - {Type: Process, Value: "openhands with the web or serve argument, or an Agent Canvas server"}
+  - {Type: EnvVar, Value: LOCAL_BACKEND_API_KEY}
+  - {Type: EnvVar, Value: AGENT_CANVAS_ALLOW_LAN_SESSION_KEY}
+  - {Type: Process, Value: "Listening sockets on documented ports 12000 (web) and 8000 (Agent Canvas Docker example) on non-loopback addresses"}
+Detection:
+  - Sigma: detections/sigma/proc_creation_openhands_web.yml
+  - Note: Alert on non-loopback listeners owned by an openhands process or container.
+Mitigation:
+  - Control: Bind to loopback
+    Description: The vendor's examples use --host 127.0.0.1 for "more secure" and a 127.0.0.1 port prefix for Docker.
+  - Control: API key and network controls
+    Description: The vendor says to use --public only with a strong LOCAL_BACKEND_API_KEY and a network access control layer.
+  - Control: Host firewall and allow-listing
+    Description: Block inbound access to the ports and alert on unapproved installs.
+Resources:
+  - Link: https://docs.openhands.dev/openhands/usage/cli/web-interface
+  - Link: https://docs.openhands.dev/openhands/usage/agent-canvas/setup
+Acknowledgement: []

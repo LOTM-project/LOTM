@@ -1,0 +1,32 @@
+title: goose Server on All Interfaces or Roaming Started
+id: 3f8b6e02-9d14-4a77-8c1b-6e5a0d4c9a66
+status: experimental
+description: |
+  Detects goose serve bound to 0.0.0.0, or the experimental goose roam subcommands. Written from the vendor
+  documentation, not tested against live telemetry.
+references:
+  - https://goose-docs.ai/docs/guides/remote-goose-server
+  - https://goose-docs.ai/docs/guides/roaming-agents
+author: LOTM maintainers
+date: 2026-12-28
+tags:
+  - attack.command-and-control
+  - attack.t1219
+logsource:
+  category: process_creation
+detection:
+  selection_bin:
+    - Image|endswith:
+        - '/goose'
+        - '\goose.exe'
+    - CommandLine|contains: 'goose'
+  selection_serve:
+    CommandLine|contains|all:
+      - ' serve'
+      - '0.0.0.0'
+  selection_roam:
+    CommandLine|contains: ' roam '
+  condition: selection_bin and (selection_serve or selection_roam)
+falsepositives:
+  - Approved remote goose server deployments.
+level: medium

@@ -1,0 +1,25 @@
+title: Claude Code User Settings Modified
+id: 0c8e6a47-2f19-4b53-a6d0-71e5b4c93a22
+status: experimental
+description: |
+  Detects writes to the Claude Code user settings file. The documented remoteControlAtStartup key set to true at
+  user scope makes new terminal sessions connect to Remote Control. A file event rule cannot see file content, so
+  use this as a trigger for content inspection (look for remoteControlAtStartup) or as a hunting aid.
+references:
+  - https://code.claude.com/docs/en/remote-control
+author: LOTM maintainers
+date: 2026-12-28
+tags:
+  - attack.persistence
+  - attack.t1219
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith:
+        - '/.claude/settings.json'
+        - '\.claude\settings.json'
+  condition: selection
+falsepositives:
+  - Normal configuration changes by developers.
+level: low

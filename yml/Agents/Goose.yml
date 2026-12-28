@@ -1,0 +1,60 @@
+Name: goose
+Vendor: Agentic AI Foundation (formerly Block)
+Description: Open source agent with a desktop app, CLI and an ACP server (goose serve). The server can be bound to all interfaces, and the desktop app can start a tunnel so a phone app reaches the desktop agent. The agent can load extensions that run commands and access files.
+Author: LOTM maintainers
+Created: '2026-12-28'
+Verification:
+  Status: verified-vendor-docs
+  Date: '2026-12-28'
+  Basis: Read from the vendor's Remote Server, Roaming Agents and mobile access blog pages. The mobile tunnel was read from a blog post only, not a reference page. The roaming feature is documented as experimental and absent from released binaries. Behavior was not executed or tested by the maintainers.
+Commands:
+  - Command: GOOSE_SERVER__SECRET_KEY='<secret>' goose serve --platform desktop --enable-scheduler --host 0.0.0.0 --port 3000 --tls
+    Description: Starts the goose server on all interfaces with TLS and a shared secret that clients send to the ACP endpoint. The server generates a self-signed certificate and logs its fingerprint (GOOSED_CERT_FINGERPRINT).
+    Usecase: Inbound-reachable agent host driven by any client that knows the secret.
+    Category: Network Exposure
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Windows, macOS, Linux
+    Preconditions:
+      - goose installed on the host
+      - Network path to the chosen port
+      - The shared secret (or, without TLS and a secret, no protection)
+  - Command: 'Desktop app, Settings > Session > Mobile App > Start Tunnel (scan the QR code in the goose mobile app)'
+    Description: Opens a tunnel from the desktop instance so the iOS app can reach it from anywhere. The relay or tunnel provider was not named in the primary pages read.
+    Usecase: Remote access to the desktop agent and all its configured extensions from a phone.
+    Category: Tunnel
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: macOS, Windows, Linux (desktop app platforms)
+    Preconditions:
+      - goose desktop app with an interactive user and a paired mobile app
+  - Command: goose roam id / goose roam peers accept ... / goose roam connect
+    Description: Experimental peer-to-peer ACP transport (iroh/QUIC) with mutual public-key acceptance, no open ports required, direct or via relay. Documented as not included in released binaries; it needs a build with the roaming feature.
+    Usecase: Reaching a running agent over an outbound or relayed connection, if a roaming-enabled build is present.
+    Category: Remote Access
+    Privileges: User
+    MitreID: T1219
+    OperatingSystem: Platforms where goose can be built from source
+    Preconditions:
+      - A goose build compiled with the roaming feature
+      - Mutual exchange and acceptance of peer keys
+Artifacts:
+  - {Type: Process, Value: "goose with the serve argument and --host 0.0.0.0, or a goosed process"}
+  - {Type: EnvVar, Value: GOOSE_SERVER__SECRET_KEY}
+  - {Type: Process, Value: "Listening socket on a non-loopback address; the vendor's example uses port 3000"}
+  - {Type: Process, Value: "goose with the roam subcommand"}
+Detection:
+  - Sigma: detections/sigma/proc_creation_goose_serve_roam.yml
+  - Note: Alert on goose listening on non-loopback addresses and on unexpected goose installs on servers.
+Mitigation:
+  - Control: Bind to loopback
+    Description: The vendor notes that binding to localhost or 127.0.0.1 accepts only local connections.
+  - Control: TLS and a strong secret
+    Description: The vendor strongly recommends TLS for network use and says to treat the secret key like a password.
+  - Control: Application allow-listing and egress filtering
+    Description: Block goose where it is not approved.
+Resources:
+  - Link: https://goose-docs.ai/docs/guides/remote-goose-server
+  - Link: https://goose-docs.ai/docs/guides/roaming-agents
+  - Link: https://goose-docs.ai/blog/2025/12/19/goose-mobile-terminal
+Acknowledgement: []
