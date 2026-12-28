@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
 """Build the deployable site into dist/ (or the directory given as the first argument).
 
 This is the single build step used by the GitHub Pages workflow (.github/workflows/pages.yml).
