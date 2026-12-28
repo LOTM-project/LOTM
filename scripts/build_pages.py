@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Build the deployable site into dist/ (or the directory given as the first argument).
 
-This is the single build step for static hosting (for example Cloudflare Pages):
-    build command:    pip install pyyaml && python3 scripts/build_pages.py
-    output directory: dist
-Validation needs jsonschema and runs in CI (validate.yml), not here, so the host build stays minimal.
+This is the single build step used by the GitHub Pages workflow (.github/workflows/pages.yml).
+Validation needs jsonschema and runs separately in validate.yml.
 """
 import pathlib, shutil, subprocess, sys
 
@@ -18,6 +16,5 @@ shutil.copy(root / "site" / "lotm.html", out / "index.html")
 shutil.copytree(root / "site" / "entries", out / "entries")
 shutil.copytree(root / "api", out / "api")
 shutil.copy(root / "assets" / "lotm-social-preview.png", out / "social-preview.png")
-if (root / "_headers").exists():
-    shutil.copy(root / "_headers", out / "_headers")
+(out / ".nojekyll").write_text("")
 print(f"site written to {out}")
