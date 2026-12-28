@@ -60,4 +60,8 @@ The repository must be named `lotm-project.github.io` for the site to be served 
 
 `validate.yml` runs the schema check for every push and pull request.
 
+## Disclaimer
+
+Content is untested unless an entry says otherwise, results may vary, and the project is provided as is. The maintainers are not responsible for the results of use or misuse. All trademarks and registered marks belong to their owners, and the project is not affiliated with them. Read the full text in `NOTICE.md` before using anything here.
+
 See `NOTICE.md` for scope and disclaimers and `CONTRIBUTING.md` for how to add an entry. See `LICENSE` for the license.
